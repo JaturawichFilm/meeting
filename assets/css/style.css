@@ -1,0 +1,153 @@
+/* =====================================================================
+ * ธีมระบบบันทึกผลการประชุม สพบ. + Responsive ครบทุกหน้าจอ + Print A4 1-Page
+ * ===================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Prompt', 'Sarabun', 'Tahoma', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  background-color: #f8fafc;
+}
+
+/* ลวดลายพื้นหลังบางๆ บน Hero Banner */
+.hero-pattern {
+  background-image:
+    radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.25) 0%, transparent 42%);
+}
+
+/* แถบเลื่อนแท็บแนวนอนแบบซ่อน Scrollbar บนมือถือ */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* แอนิเมชันเข้าหน้าแบบนุ่มนวล */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.28s ease-out both;
+}
+
+/* =====================================================================
+ * กระดาษพรีวิว 1-Page A4 (Responsive บนมือถือ/แท็บเล็ต + เป๊ะตอน Print A4)
+ * ===================================================================== */
+.a4-paper {
+  font-family: 'Sarabun', 'TH Sarabun New', 'Tahoma', sans-serif;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: #ffffff;
+  box-sizing: border-box;
+  padding: 13mm 15mm;
+}
+
+@media screen and (max-width: 860px) {
+  .a4-paper {
+    width: 100%;
+    min-height: auto;
+    padding: 20px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .a4-paper {
+    padding: 16px;
+  }
+}
+
+/* ตารางมาตรฐานในใบสรุป 1-Page */
+.a4-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.a4-table th,
+.a4-table td {
+  border: 1px solid #cbd5e1;
+  padding: 7px 10px;
+  vertical-align: top;
+}
+
+.a4-table th {
+  background-color: #f1f5f9;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* =====================================================================
+ * กฎการพิมพ์ (Print Out -> เก็บ Hard Copy -> เลขาฯ)
+ * ===================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 10mm 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-reset {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .a4-paper {
+    width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  .a4-table th,
+  .a4-table td {
+    padding: 6px 9px !important;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
