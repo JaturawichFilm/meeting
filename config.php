@@ -29,6 +29,10 @@ define('ALLOWED_EMAIL_DOMAIN', 'bangkok.go.th'); // บังคับใช้�
 // หากต้องการบังคับให้ต้องล็อกอินก่อนดูหน้าหลัก ให้เปลี่ยนเป็น true
 define('REQUIRE_LOGIN_TO_VIEW', false);
 
+// ตั้งเป็น false เพื่อให้ล็อกอินและเก็บ Session ได้ทั้งแบบไม่มี SSL (http://) และมี SSL (https://)
+// หาก Server สำนักงานติด SSL (https://) ถาวรแล้ว ค่อยเปลี่ยนเป็น true ได้
+define('SESSION_COOKIE_SECURE', false);
+
 // โหมดดีบัก (เมื่อนำขึ้น Server จริงแนะนำให้ตั้งเป็น false)
 define('APP_DEBUG', false);
 
