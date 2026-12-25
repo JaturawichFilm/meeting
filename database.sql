@@ -82,3 +82,21 @@ CREATE TABLE IF NOT EXISTS `meetings` (
   CONSTRAINT `fk_meetings_created_by` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT,
   CONSTRAINT `fk_meetings_deleted_by` FOREIGN KEY (`deleted_by`) REFERENCES `users` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------
+-- บัญชีผู้ดูแลระบบ (Admin) ตั้งต้น
+-- อีเมล: admin@bangkok.go.th
+-- รหัสผ่านเริ่มต้น: admin1234 (แนะนำให้เปลี่ยนรหัสผ่านในหน้าโปรไฟล์หลังเข้าสู่ระบบครั้งแรก)
+-- ---------------------------------------------------------------------
+INSERT INTO `users` (`email`, `password_hash`, `full_name`, `department`, `division`, `work_group`, `role`) VALUES
+(
+  'admin@bangkok.go.th',
+  '$2y$10$7tNF01w6fHud6z/kOhAd3.IXKaicYnF4zluQaYgXAjJWv4oCfbicG',
+  'ผู้ดูแลระบบ (Admin)',
+  'สำนักงานพัฒนาระบบบริการทางการแพทย์',
+  'ส่วนยุทธศาสตร์ฯ',
+  'กลุ่มงานพัฒนาระบบบริการสุขภาพ',
+  'admin'
+)
+ON DUPLICATE KEY UPDATE
+  `role` = VALUES(`role`);
